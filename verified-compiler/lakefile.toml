@@ -1,0 +1,10 @@
+name = "verified-compiler"
+version = "0.1.0"
+defaultTargets = ["verified-compiler"]
+
+[[lean_lib]]
+name = "VerifiedCompiler"
+
+[[lean_exe]]
+name = "verified-compiler"
+root = "Main"
