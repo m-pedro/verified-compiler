@@ -1,10 +1,34 @@
-# verified-compiler
+# verified-compiler (Lean 4 Beginner Tutorial -> Verified AST)
 
 [![Lean CI](https://github.com/m-pedro/verified-compiler/actions/workflows/ci.yml/badge.svg)](https://github.com/m-pedro/verified-compiler/actions/workflows/ci.yml)
 
-Formally verified compiler optimization passes built in **Lean 4**—pairing executable AST rewrite passes with machine-checked soundness theorems that guarantee zero semantic drift across all inputs.
+A hands-on, step-by-step **Lean 4 Tutorial for Beginners** that builds from `#eval`, types, and your very first two-line proofs up to a machine-checked compiler optimization pass—verified automatically on every push via the Lean 4 kernel (`axiom-audit` CI).
 
-Inspired by `Lean-MLIR` and `Alive2`, this repository serves as a formal companion to [`tensor-compiler`](https://github.com/m-pedro/tensor-compiler), replacing randomized unit tests on compiler passes with mathematical proofs verified by the Lean 4 kernel (`axiom-audit` enforced in CI).
+---
+
+## Beginner Tutorial Roadmap
+
+- [x] **Lesson 1 (`VerifiedCompiler/Lesson01_EvalAndTypes.lean`):** `#eval`, `#check`, `Nat` vs. `Int`, functions (`def`), and `if/then/else`
+- [ ] **Lesson 2 (`VerifiedCompiler/Lesson02_FirstProofs.lean`):** Reading the InfoView (`⊢`), proving equalities with `rfl`, rewriting (`rw`), and `omega`
+- [ ] **Lesson 3 (`VerifiedCompiler/Lesson03_LogicAndHypotheses.lean`):** `Prop`, `intro`, `exact`, `apply`, and logical `And` (`∧`) / `Or` (`∨`) proofs
+- [ ] **Lesson 4 (`VerifiedCompiler/Lesson04_TypesAndInduction.lean`):** Custom `inductive` data types, pattern matching, `cases`, and `induction`
+- [x] **Lesson 5 — Capstone (`VerifiedCompiler/Basic.lean`):** Putting it all together to verify an AST algebraic simplifier (`x + 0 → x`, `x * 0 → 0`)
+
+---
+
+## Quickstart
+
+### 1. Open Interactively in VS Code (Recommended)
+1. Install the **`leanprover.lean4`** extension in VS Code.
+2. Open this folder (`~/verified-compiler`) and click `VerifiedCompiler/Lesson01_EvalAndTypes.lean`.
+3. Press **`Cmd+Shift+Enter`** (macOS) or click the **`∀`** icon in the top-right corner to open the **Lean InfoView**, then click through each `#eval` and `#check` line.
+
+### 2. Build & Check All Proofs from the Terminal
+
+```bash
+lake build
+lake exe verified-compiler
+```
 
 ---
 
@@ -12,55 +36,12 @@ Inspired by `Lean-MLIR` and `Alive2`, this repository serves as a formal compani
 
 ```text
 verified-compiler/
-├── .github/workflows/ci.yml    # Automated Lean 4 build & kernel axiom-audit CI
-├── lakefile.toml               # Lake package & executable configuration
-├── lean-toolchain              # Pinned Lean 4 compiler version
-├── Main.lean                   # Native executable entry point (`lake exe`)
-├── VerifiedCompiler.lean       # Root library module imports
+├── .github/workflows/ci.yml                # Automated Lean 4 build & kernel axiom-audit CI
+├── lakefile.toml                           # Lake package & executable configuration
+├── lean-toolchain                          # Pinned Lean 4 compiler version
+├── Main.lean                               # Native executable entry point
+├── VerifiedCompiler.lean                   # Root module importing all tutorial lessons
 └── VerifiedCompiler/
-    └── Basic.lean              # Expression AST, evaluator, simplifier & soundness proofs
+    ├── Lesson01_EvalAndTypes.lean          # Lesson 1: Expressions, types & functions
+    └── Basic.lean                          # Lesson 5 Capstone: Verified AST simplifier
 ```
-
----
-
-## Verified Passes & Theorems (Current)
-
-| Component | Definition / Theorem | Guarantee |
-| :--- | :--- | :--- |
-| **IR & Semantics** | `Expr`, `Expr.eval` | Reference big-step semantics over arbitrary variable environments `String → Int` |
-| **Peephole Rewriter** | `simplifyStep` | Constant folding (`a + b`, `a * b`), additive/multiplicative identities (`x + 0 → x`, `x * 1 → x`), and zero annihilation (`x * 0 → 0`) |
-| **Bottom-Up Pass** | `Expr.simplify` | Recursive post-order AST simplification compiled to native C via Lean 4 |
-| **Step Soundness** | `simplifyStep_sound` | `∀ env e, (simplifyStep e).eval env = e.eval env` |
-| **Pass Soundness** | `simplify_sound` | `∀ env e, e.simplify.eval env = e.eval env` (proven by structural induction, zero `sorry`) |
-
----
-
-## Quickstart
-
-### 1. Build & Verify All Proofs
-
-```bash
-lake build
-```
-
-### 2. Run the Native Compiled Binary
-
-```bash
-lake exe verified-compiler
-```
-
-Example output:
-
-```text
-Raw AST:        Expr.add (Expr.mul (Expr.add (Expr.var "x") (Expr.const 0)) (Expr.const 1)) (Expr.mul (Expr.var "y") (Expr.const 0))
-Simplified AST: Expr.var "x"
-```
-
----
-
-## Incremental Verification Roadmap
-
-- [x] **Milestone 1 (`VerifiedCompiler/Basic.lean`):** Integer expression AST, constant/identity peephole folding, and structural induction soundness proof
-- [ ] **Milestone 2 (`VerifiedCompiler/FloatPass.lean`):** IEEE-754 `NaN`/`Inf` counterexamples (`x - x ≠ 0`) and verified fast-math (`isFinite`) preconditions
-- [ ] **Milestone 3 (`VerifiedCompiler/BitVecPass.lean`):** Hardware 32-bit register (`BitVec 32`) peephole rewrites verified via `bv_decide` SAT/SMT bit-blasting
-- [ ] **Milestone 4 (`VerifiedCompiler/DCE.lean`):** Scoped `let`-binding IR and formally verified Dead Code Elimination (`DCE`)
