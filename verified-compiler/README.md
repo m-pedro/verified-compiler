@@ -1,4 +1,4 @@
-# verified-compiler (Lean 4 Beginner Tutorial)
+# Lean 4 Beginner Tutorial
 
 A hands-on, step-by-step **Lean 4 Tutorial for Beginners** that builds from `#eval`, types, and your very first two-line proofs up to a machine-checked compiler optimization pass—verified automatically on every push via the Lean 4 kernel (`axiom-audit` CI).
 
