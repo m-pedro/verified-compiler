@@ -1,27 +1,38 @@
-Lean 4 Beginner Tutorial
+# Lean 4 Beginner Tutorial
 
-A hands-on, step-by-step Lean 4 Tutorial for Beginners that builds from #eval, types, and your very first two-line proofs up to a machine-checked compiler optimization pass—verified automatically on every push via the Lean 4 kernel (axiom-audit CI).
+A hands-on, step-by-step **Lean 4 Tutorial for Beginners** that builds from `#eval`, types, and your very first two-line proofs up to a machine-checked compiler optimization pass—verified automatically on every push via the Lean 4 kernel (`axiom-audit` CI).
 
-Beginner Tutorial Roadmap
+---
 
- Lesson 1 (VerifiedCompiler/Lesson01_EvalAndTypes.lean): #eval, #check, Nat vs. Int, functions (def), and if/then/else
- Lesson 2 (VerifiedCompiler/Lesson02_FirstProofs.lean): Reading the InfoView (⊢), proving equalities with rfl, rewriting (rw), and omega
- Lesson 3 (VerifiedCompiler/Lesson03_LogicAndHypotheses.lean): Prop, intro, exact, apply, and logical And (∧) / Or (∨) proofs
- Lesson 4 (VerifiedCompiler/Lesson04_TypesAndInduction.lean): Custom inductive data types, pattern matching, cases, and induction
- Lesson 5 — Capstone (VerifiedCompiler/Basic.lean): Putting it all together to verify an AST algebraic simplifier (x + 0 → x, x * 0 → 0)
-Quickstart
+## Beginner Tutorial Roadmap
 
-1. Open Interactively in VS Code (Recommended)
+- [x] **Lesson 1 (`VerifiedCompiler/Lesson01_EvalAndTypes.lean`):** `#eval`, `#check`, `Nat` vs. `Int`, functions (`def`), and `if/then/else`
+- [x] **Lesson 2 (`VerifiedCompiler/Lesson02_FirstProofs.lean`):** Reading the InfoView (`⊢`), proving equalities with `rfl`, rewriting (`rw`), and `omega`
+- [x] **Lesson 3 (`VerifiedCompiler/Lesson03_LogicAndHypotheses.lean`):** `Prop`, `intro`, `exact`, `apply`, and logical `And` (`∧`) / `Or` (`∨`) proofs
+- [ ] **Lesson 4 (`VerifiedCompiler/Lesson04_TypesAndInduction.lean`):** Custom `inductive` data types, pattern matching, `cases`, and `induction`
+- [x] **Lesson 5 — Capstone (`VerifiedCompiler/Basic.lean`):** Putting it all together to verify an AST algebraic simplifier (`x + 0 → x`, `x * 0 → 0`)
 
-Install the leanprover.lean4 extension in VS Code.
-Open this folder (~/verified-compiler) and click VerifiedCompiler/Lesson01_EvalAndTypes.lean.
-Press Cmd+Shift+Enter (macOS) or click the ∀ icon in the top-right corner to open the Lean InfoView, then click through each #eval and #check line.
-2. Build & Check All Proofs from the Terminal
+---
 
+## Quickstart
+
+### 1. Open Interactively in VS Code (Recommended)
+1. Install the **`leanprover.lean4`** extension in VS Code.
+2. Open this folder (`~/verified-compiler`) and click `VerifiedCompiler/Lesson01_EvalAndTypes.lean`.
+3. Press **`Cmd+Shift+Enter`** (macOS) or click the **`∀`** icon in the top-right corner to open the **Lean InfoView**, then click through each `#eval` and `#check` line.
+
+### 2. Build & Check All Proofs from the Terminal
+
+```bash
 lake build
 lake exe verified-compiler
-Repository Structure
+```
 
+---
+
+## Repository Structure
+
+```text
 verified-compiler/
 ├── .github/workflows/ci.yml                # Automated Lean 4 build & kernel axiom-audit CI
 ├── lakefile.toml                           # Lake package & executable configuration
@@ -31,3 +42,4 @@ verified-compiler/
 └── VerifiedCompiler/
     ├── Lesson01_EvalAndTypes.lean          # Lesson 1: Expressions, types & functions
     └── Basic.lean                          # Lesson 5 Capstone: Verified AST simplifier
+```
