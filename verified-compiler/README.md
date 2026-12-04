@@ -9,7 +9,7 @@ A hands-on, step-by-step **Lean 4 Tutorial for Beginners** that builds from `#ev
 - [x] **Lesson 1 (`VerifiedCompiler/Lesson01_EvalAndTypes.lean`):** `#eval`, `#check`, `Nat` vs. `Int`, functions (`def`), and `if/then/else`
 - [x] **Lesson 2 (`VerifiedCompiler/Lesson02_FirstProofs.lean`):** Reading the InfoView (`⊢`), proving equalities with `rfl`, rewriting (`rw`), and `omega`
 - [x] **Lesson 3 (`VerifiedCompiler/Lesson03_LogicAndHypotheses.lean`):** `Prop`, `intro`, `exact`, `apply`, and logical `And` (`∧`) / `Or` (`∨`) proofs
-- [ ] **Lesson 4 (`VerifiedCompiler/Lesson04_TypesAndInduction.lean`):** Custom `inductive` data types, pattern matching, `cases`, and `induction`
+- [x] **Lesson 4 (`VerifiedCompiler/Lesson04_TypesAndInduction.lean`):** Custom `inductive` data types, pattern matching, `cases`, and `induction`
 - [x] **Lesson 5 — Capstone (`VerifiedCompiler/Basic.lean`):** Putting it all together to verify an AST algebraic simplifier (`x + 0 → x`, `x * 0 → 0`)
 
 ---
