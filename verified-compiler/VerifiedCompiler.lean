@@ -2,4 +2,5 @@ import VerifiedCompiler.Lesson01_EvalAndTypes
 import VerifiedCompiler.Lesson02_FirstProofs
 import VerifiedCompiler.Lesson03_LogicAndHypotheses
 import VerifiedCompiler.Lesson04_TypesAndInduction
+import VerifiedCompiler.Lesson05_VerifiedCompiler
 import VerifiedCompiler.Basic
