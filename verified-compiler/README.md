@@ -1,7 +1,5 @@
 # verified-compiler (Lean 4 Beginner Tutorial -> Verified AST)
 
-[![Lean CI](https://github.com/m-pedro/verified-compiler/actions/workflows/ci.yml/badge.svg)](https://github.com/m-pedro/verified-compiler/actions/workflows/ci.yml)
-
 A hands-on, 5-lesson **Lean 4 Tutorial for Beginners** that builds from `#eval`, types, and your very first two-line proofs up to a machine-checked compiler optimization pass—verified automatically on every push via the Lean 4 kernel (`axiom-audit` CI).
 
 ---
